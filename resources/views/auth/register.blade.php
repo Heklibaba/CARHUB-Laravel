@@ -1,0 +1,5 @@
+@extends('layouts.app')
+@section('title', 'Regisztráció – CARHUB')
+@section('content')
+<section class="page-section"><div class="wrap auth-layout"><div><p class="eyebrow">Egy hely a saját autóidnak</p><h1>Indítsd el<br>a garázsod<span class="title-dot">.</span></h1><p class="lead-copy">Válassz autót, tervezz összeállításokat, és vezesd az építés történetét.</p></div><form class="panel auth-form" action="{{ route('register.store') }}" method="post">@csrf<h2>Fiók létrehozása</h2><x-field name="name" label="Név" autocomplete="name" required maxlength="100"/><x-field name="email" label="E-mail-cím" type="email" autocomplete="email" required maxlength="255"/><x-field name="password" label="Jelszó · legalább 8 karakter" type="password" autocomplete="new-password" required minlength="8"/><x-field name="password_confirmation" label="Jelszó újra" type="password" autocomplete="new-password" required minlength="8"/><button class="button" type="submit">Fiók létrehozása ↗</button><p>Van már fiókod? <a class="text-link" href="{{ route('login') }}">Jelentkezz be</a></p></form></div></section>
+@endsection

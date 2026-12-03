@@ -1,0 +1,5 @@
+@extends('layouts.app')
+@section('title', 'Belépés – CARHUB')
+@section('content')
+<section class="page-section"><div class="wrap auth-layout"><div><p class="eyebrow">Folytasd a saját builded</p><h1>Vissza a<br>garázsba<span class="title-dot">.</span></h1><p class="lead-copy">Az autóid és a mentett terveid itt várnak.</p><img class="auth-photo" src="{{ asset('assets/images/catalog-sport.jpg') }}" alt="Sportautó illusztráció" width="900" height="600"></div><form class="panel auth-form" action="{{ route('login.store') }}" method="post">@csrf<h2>Bejelentkezés</h2><x-field name="email" label="E-mail-cím" type="email" autocomplete="email" required maxlength="255"/><x-field name="password" label="Jelszó" type="password" autocomplete="current-password" required/><label class="check-label"><input type="checkbox" name="remember" value="1"> Maradjak bejelentkezve</label><button class="button" type="submit">Belépés a garázsba ↗</button><p>Még nincs fiókod? <a class="text-link" href="{{ route('register') }}">Regisztrálj</a></p></form></div></section>
+@endsection
