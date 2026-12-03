@@ -1,0 +1,9 @@
+<?php
+
+return [
+    'required' => 'A(z) :attribute megadása kötelező.', 'string' => 'A(z) :attribute szöveg legyen.', 'integer' => 'A(z) :attribute egész szám legyen.', 'email' => 'Érvényes e-mail-címet adj meg.', 'unique' => 'Ez a(z) :attribute már szerepel az adatbázisban.', 'exists' => 'A kiválasztott :attribute nem található.', 'confirmed' => 'A jelszavak nem egyeznek.', 'in' => 'A(z) :attribute értékét a listából válaszd ki.', 'boolean' => 'A(z) :attribute értéke 0 vagy 1 lehet.', 'array' => 'A(z) :attribute formátuma érvénytelen.', 'regex' => 'A(z) :attribute formátuma érvénytelen.', 'url' => 'Érvényes HTTP vagy HTTPS webcímet adj meg.', 'image' => 'Valódi képfájlt válassz.', 'mimes' => 'Csak :values típusú fájl tölthető fel.', 'uploaded' => 'A fájl feltöltése nem sikerült. Legfeljebb 5 MB-os képet válassz.', 'dimensions' => 'A kép egyik oldala sem lehet nagyobb 8000 pixelnél.', 'date_format' => 'A dátum formátuma év-hónap-nap legyen.', 'before_or_equal' => 'A(z) :attribute nem lehet későbbi, mint :date.',
+    'min' => ['string' => 'Legalább :min karakter szükséges.', 'numeric' => 'Az érték legalább :min legyen.'],
+    'max' => ['string' => 'Legfeljebb :max karaktert adhatsz meg.', 'numeric' => 'Az érték legfeljebb :max lehet.', 'array' => 'Legfeljebb :max elemet adhatsz meg.', 'file' => 'A fájl legfeljebb :max KB lehet.'],
+    'between' => ['numeric' => 'Az érték :min és :max között legyen.'],
+    'attributes' => ['name' => 'név', 'email' => 'e-mail-cím', 'password' => 'jelszó', 'custom_name' => 'saját elnevezés', 'notes' => 'megjegyzés', 'car_id' => 'autó', 'photo' => 'fotó', 'caption' => 'képaláírás', 'sort_order' => 'sorrend', 'quantity' => 'mennyiség', 'cost_huf' => 'költség', 'event_date' => 'esemény dátuma', 'step_type' => 'állapot', 'color_code' => 'szín', 'quantities' => 'alkatrészlista'],
+];
