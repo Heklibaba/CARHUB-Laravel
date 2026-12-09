@@ -11,7 +11,7 @@ class TuningPart extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['category_id', 'name', 'manufacturer', 'reference_price_huf', 'product_url', 'power_delta_hp', 'weight_delta_kg', 'style_points', 'level', 'is_demo', 'torque_delta_nm', 'handling_points'];
+    protected $fillable = ['category_id', 'name', 'manufacturer', 'reference_price_huf', 'product_url', 'power_delta_hp', 'weight_delta_kg', 'style_points', 'level', 'is_demo', 'torque_delta_nm', 'handling_points', 'part_number'];
 
     public function category(): BelongsTo
     {

@@ -12,7 +12,12 @@ class Car extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['model_id', 'production_year', 'trim_name', 'base_horsepower', 'base_weight_kg', 'body_type', 'fuel', 'transmission', 'image_path', 'is_demo', 'engine_type', 'base_torque_nm'];
+    protected $fillable = ['model_id', 'production_year', 'trim_name', 'base_horsepower', 'base_weight_kg', 'body_type', 'fuel', 'transmission', 'image_path', 'is_demo', 'engine_type', 'base_torque_nm', 'epa_id', 'engine_liters', 'cylinders', 'drive_type', 'epa_combined_mpg', 'specification_source_url'];
+
+    public function sourceUrl(): ?string
+    {
+        return $this->epa_id ? 'https://www.fueleconomy.gov/feg/Find.do?action=sbs&id='.$this->epa_id : null;
+    }
 
     public function model(): BelongsTo
     {

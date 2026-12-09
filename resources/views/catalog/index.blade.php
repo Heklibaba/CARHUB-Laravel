@@ -7,7 +7,7 @@
         <x-field name="q" label="Márka, modell vagy kivitel" :value="$filters['q'] ?? ''" maxlength="100"/>
         <x-field name="brand" label="Márka" :options="['' => 'Minden márka'] + $brands->pluck('name','id')->all()" :value="$filters['brand'] ?? ''"/>
         <x-field name="year" label="Évjárat" type="number" :value="$filters['year'] ?? ''" min="1886" max="2100"/>
-        <x-field name="body" label="Karosszéria" :options="[''=>'Mindegy','Ferdehátú'=>'Ferdehátú','SUV'=>'SUV','Kupé'=>'Kupé','Kombi'=>'Kombi','Szedán'=>'Szedán','Kabrió'=>'Kabrió']" :value="$filters['body'] ?? ''"/>
+        <x-field name="body" label="Karosszéria" :options="[''=>'Mindegy','Ferdehátú'=>'Ferdehátú','SUV'=>'SUV','Kupé'=>'Kupé','Kombi'=>'Kombi','Szedán'=>'Szedán','Kabrió'=>'Kabrió','Személyautó'=>'Személyautó','Pickup'=>'Pickup','Furgon'=>'Furgon']" :value="$filters['body'] ?? ''"/>
         <button class="button" type="submit">Autók szűrése</button><a class="text-link" href="{{ route('cars.index') }}">Alaphelyzet</a>
     </form>
     <p class="notice">A „Demómodell” jelölésű autók műszaki adatai oktatási minták; a fotók illusztrációk.</p>

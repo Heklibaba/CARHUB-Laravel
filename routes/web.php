@@ -6,6 +6,7 @@ use App\Http\Controllers\BuildController;
 use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\GarageController;
 use App\Http\Controllers\ImageController;
+use App\Http\Controllers\ShopFinderController;
 use App\Http\Controllers\WorkshopController;
 use Illuminate\Support\Facades\Route;
 
@@ -13,6 +14,7 @@ Route::view('/', 'home')->name('home');
 Route::get('/cars', [CatalogController::class, 'index'])->name('cars.index');
 Route::get('/cars/{car}', [CatalogController::class, 'show'])->name('cars.show');
 Route::get('/parts', [CatalogController::class, 'parts'])->name('parts.index');
+Route::get('/shops', ShopFinderController::class)->middleware('throttle:20,1')->name('shops.index');
 
 Route::middleware('guest')->group(function (): void {
     Route::get('/login', [AuthController::class, 'login'])->name('login');

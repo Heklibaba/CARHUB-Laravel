@@ -73,36 +73,54 @@ if (workshop) {
     const quantities = [...workshop.querySelectorAll('[data-part-quantity]')];
     const levels = { stock: 0, street: 1, sport: 2, race: 3 };
     const number = new Intl.NumberFormat('hu-HU');
+    const read = value => value == null || value === '' ? null : Number(value);
+    const add = (total, change, count) => total === null || change === null ? null : total + change * count;
+    function applyEffect(base, effect, category, gains) {
+        if (base === null || effect === null) return null;
+        gains.set(category, Math.max(gains.get(category) ?? 0, effect));
+        return base + Math.min(0, effect);
+    }
     function calculate() {
-        let power = Number(workshop.dataset.basePower);
-        let weight = Number(workshop.dataset.baseWeight);
+        const stockPower = read(workshop.dataset.basePower);
+        const powerGains = new Map();
+        const torqueGains = new Map();
+        let power = stockPower;
+        let weight = read(workshop.dataset.baseWeight);
         let cost = 0;
         let handling = 0;
-        let torque = workshop.dataset.baseTorque === '' ? null : Number(workshop.dataset.baseTorque);
+        let torque = read(workshop.dataset.baseTorque);
         let style = 0;
         quantities.forEach(input => {
             const quantity = Math.min(10, Math.max(0, Math.trunc(Number(input.value) || 0)));
-            power += Number(input.dataset.power) * quantity;
-            weight += Number(input.dataset.weight) * quantity;
-            cost += Number(input.dataset.price) * quantity;
-            if (quantity > 0) {
-                style += Number(input.dataset.style);
-                handling += Number(input.dataset.handling) || 0;
-                torque = torque === null || input.dataset.torque === '' ? null : torque + Number(input.dataset.torque) * quantity;
-            }
+            if (quantity === 0) return;
+            power = applyEffect(power, read(input.dataset.power), input.dataset.category, powerGains);
+            torque = applyEffect(torque, read(input.dataset.torque), input.dataset.category, torqueGains);
+            weight = add(weight, read(input.dataset.weight), quantity);
+            cost = add(cost, read(input.dataset.price), quantity);
+            style += Number(input.dataset.style);
+            handling += Number(input.dataset.handling) || 0;
         });
-        power = Math.max(1, power);
-        weight = Math.max(300, weight);
-        const values = { power, torque: torque === null ? null : Math.max(0, torque), weight, cost, acceleration: Math.round(Math.max(2, 1.8 + 0.9 * weight / power) * 10) / 10, style: Math.min(100, Math.max(0, style)), pi: Math.min(999, Math.max(100, Math.round(100 + (power / weight) * 1800 + Math.min(90, handling)))) };
+        const sum = gains => [...gains.values()].reduce((total, gain) => total + gain, 0);
+        power = power === null ? null : Math.max(1, power + sum(powerGains));
+        torque = torque === null ? null : Math.max(0, torque + sum(torqueGains));
+        weight = weight === null ? null : Math.max(300, weight);
+        const hasPerformance = power !== null && weight !== null;
+        const values = {
+            power, torque, weight, cost,
+            acceleration: hasPerformance ? Math.round(Math.max(2, 1.8 + 0.9 * weight / power) * 10) / 10 : null,
+            style: Math.min(100, Math.max(0, style)),
+            pi: hasPerformance ? Math.min(999, Math.max(100, Math.round(100 + (power / weight) * 1800 + Math.min(90, handling)))) : null,
+        };
         Object.entries(values).forEach(([key, value]) => { const output = workshop.querySelector(`[data-estimate="${key}"]`); if (output) output.value = value === null ? '—' : number.format(value); });
-        const stockPower = Number(workshop.dataset.basePower);
         const maximum = Math.max(1, power, stockPower);
         const stockMeter = workshop.querySelector('[data-stock-meter]');
         const planMeter = workshop.querySelector('[data-power-meter]');
+        stockMeter.hidden = stockPower === null;
+        planMeter.hidden = power === null;
         stockMeter.max = maximum;
-        stockMeter.value = stockPower;
+        stockMeter.value = stockPower ?? 0;
         planMeter.max = maximum;
-        planMeter.value = power;
+        planMeter.value = power ?? 0;
     }
     quantities.forEach(input => input.addEventListener('input', calculate));
     workshop.querySelectorAll('[data-preset]').forEach(button => button.addEventListener('click', () => {

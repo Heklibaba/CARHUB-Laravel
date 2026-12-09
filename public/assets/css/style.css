@@ -375,3 +375,10 @@ main { min-height: calc(100svh - 96px); }
 .build-costs { max-width: 46rem; }
 
 .garage-create-form { max-width: 880px; }
+
+
+.part-links { display: flex; flex-wrap: wrap; gap: .45rem 1rem; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .car-card-image img { transition: transform 180ms ease-out; }
+    .car-card-image:hover img { transform: scale(1.02); }
+}

@@ -43,7 +43,7 @@ class CatalogController extends Controller
         $filters = $request->validate(['q' => ['nullable', 'string', 'max:100'], 'category' => ['nullable', 'integer', 'exists:tuning_categories,id'], 'car' => ['nullable', 'integer', 'exists:cars,id']]);
         $query = TuningPart::with('category');
         if (! empty($filters['q'])) {
-            $query->where('name', 'like', '%'.$filters['q'].'%');
+            $query->where(fn ($parts) => $parts->where('name', 'like', '%'.$filters['q'].'%')->orWhere('part_number', 'like', '%'.$filters['q'].'%')->orWhere('manufacturer', 'like', '%'.$filters['q'].'%'));
         }
         if (! empty($filters['category'])) {
             $query->where('category_id', $filters['category']);

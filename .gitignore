@@ -25,4 +25,6 @@ Thumbs.db
 
 /shots/
 /.taste-skill/chrome-*/
+/desktop/**/bin/
+/desktop/**/obj/
 

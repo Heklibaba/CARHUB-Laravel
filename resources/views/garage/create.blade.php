@@ -15,7 +15,7 @@
             @unless($manual)
                 <x-field name="car_id" label="Autó a katalógusból" :options="['' => 'Válassz autót'] + $catalog->mapWithKeys(fn ($car) => [$car->id => $car->title().' · '.$car->production_year.' · '.$car->trim_name])->all()" :value="$selected?->id" required data-catalog-car/>
                 <script type="application/json" id="catalog-specs">{!! json_encode($catalog->mapWithKeys(fn ($car) => [$car->id => $car->only(array_keys(\App\Models\GarageCar::SPEC_LABELS))]), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) !!}</script>
-                <p class="small-text">A katalógusértékeket módosíthatod a saját autódhoz. Az üres mezők a katalógus adatait használják.</p>
+                <p class="small-text">A katalógusértékeket módosíthatod a saját autódhoz. A hiányzó teljesítményt, nyomatékot és tömeget megadhatod az autó dokumentációjából.</p>
             @endunless
             <div class="form-grid garage-fields">
                 @if($manual)

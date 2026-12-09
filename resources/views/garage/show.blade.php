@@ -5,13 +5,13 @@
     <div class="breadcrumb-row"><a href="{{ route('garage.index') }}">Saját garázs</a><span aria-hidden="true">/</span><span>{{ $garageCar->custom_name }}</span><a class="button button-secondary add-car-link" href="{{ route('garage.create') }}"><x-icon name="plus"/>Autó hozzáadása</a></div>
     <div class="page-heading garage-heading"><div><h1>{{ $garageCar->custom_name }}</h1><p>{{ $garageCar->title() }} <span aria-hidden="true">·</span> {{ $garageCar->spec('production_year') }} <span aria-hidden="true">·</span> {{ $garageCar->spec('trim_name') }} {{ $garageCar->spec('fuel') }}</p></div><a class="button" href="{{ route('workshop.index',$garageCar) }}"><x-icon name="wrench"/>Tuning tervezése</a></div>
     <p class="notice">Beszerelt alkatrészekkel becsült teljesítmény:
-        <strong>{{ $metrics['installed']['power'] }} LE · {{ $metrics['installed']['torque'] === null ? 'nincs Nm-adat' : $metrics['installed']['torque'].' Nm' }}</strong>
+        <strong>{{ $metrics['installed']['power'] ?? '—' }} LE · {{ $metrics['installed']['torque'] ?? '—' }} Nm · {{ $metrics['installed']['weight'] ?? '—' }} kg</strong>
         · Tényleges kiadás: {{ number_format($metrics['actualCost'], 0, ',', ' ') }} Ft
     </p>
     <div class="garage-overview" id="overview">
         <div class="garage-visual">
             <div class="garage-photo">@if($image=$garageCar->images->first())<img src="{{ route('images.show',[$garageCar,$image]) }}" alt="{{ $image->caption ?: $garageCar->custom_name }}" width="1200" height="800">@elseif($garageCar->car?->image_path)<img src="{{ asset($garageCar->car?->image_path) }}" alt="Katalógusillusztráció" width="1200" height="800">@else<div class="no-photo"><x-icon name="image"/><span>Még nincs saját fotód</span><a class="text-link" href="#photos">Fotó feltöltése →</a></div>@endif</div>
-            <dl class="garage-spec-strip"><div><x-icon name="bolt"/><dt class="visually-hidden">Gyári teljesítmény</dt><dd>{{ $garageCar->spec('base_horsepower') }} LE</dd></div><div><x-icon name="weight"/><dt class="visually-hidden">Gyári tömeg</dt><dd>{{ number_format($garageCar->spec('base_weight_kg'),0,',',' ') }} kg</dd></div><div><x-icon name="car"/><dt class="visually-hidden">Gyári nyomaték</dt><dd>{{ $garageCar->spec('base_torque_nm') === null ? 'Nyomaték: nincs adat' : $garageCar->spec('base_torque_nm').' Nm' }}</dd></div><div><dt class="visually-hidden">Váltó</dt><dd>{{ $garageCar->spec('transmission') }}</dd></div></dl>
+            <dl class="garage-spec-strip"><div><x-icon name="bolt"/><dt class="visually-hidden">Gyári teljesítmény</dt><dd>{{ $garageCar->spec('base_horsepower') ?? '—' }} LE</dd></div><div><x-icon name="weight"/><dt class="visually-hidden">Gyári tömeg</dt><dd>{{ $garageCar->spec('base_weight_kg') ?? '—' }} kg</dd></div><div><x-icon name="car"/><dt class="visually-hidden">Gyári nyomaték</dt><dd>{{ $garageCar->spec('base_torque_nm') === null ? 'Nyomaték: nincs adat' : $garageCar->spec('base_torque_nm').' Nm' }}</dd></div><div><dt class="visually-hidden">Váltó</dt><dd>{{ $garageCar->spec('transmission') }}</dd></div></dl>
         </div>
         <aside class="build-overview panel">
             <div class="block-heading"><h2>A build áttekintése</h2><a class="icon-link" href="{{ route('build.index',$garageCar) }}" aria-label="Teljes Build Tracker megnyitása"><x-icon name="arrow"/></a></div>
@@ -22,7 +22,7 @@
                 <div class="overview-empty"><x-icon name="layers"/><p>Még nincs mentett összeállításod.</p><a class="text-link" href="{{ route('workshop.index',$garageCar) }}">Első terv készítése →</a></div>
             @endif
             <div class="build-next"><p class="section-label">Következő lépés a buildben</p>
-                @if($nextPart=$garageCar->buildParts->first(fn($part)=>in_array($part->currentState(),['planned','purchased'],true)))
+                @if($nextPart=$garageCar->buildParts->first(fn($part)=>in_array($part->currentState(),['planned','ordered','purchased'],true)))
                     <div class="next-part"><span class="timeline-dot" aria-hidden="true"></span><div><h3>{{ $nextPart->part->name }}</h3><span class="tag">{{ \App\Models\GarageCarTuningPart::STATES[$nextPart->currentState()] }}</span><p>{{ $nextPart->quantity }} db · {{ $nextPart->part->category->name }}</p></div></div>
                     <a class="text-link" href="{{ route('build.index',$garageCar) }}">Esemény rögzítése →</a>
                 @else

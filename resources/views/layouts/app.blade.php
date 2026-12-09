@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="hu" data-type="software" data-theme="graphite" data-radius="soft" data-buttons="solid" data-motion="full">
+<html lang="hu" data-type="software" data-theme="graphite" data-radius="soft" data-buttons="solid">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -19,9 +19,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('assets/vendor/bootstrap.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/motion/motion.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}?v={{ filemtime(public_path('assets/css/style.css')) }}">
-    <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),1200);</script>
     <script src="{{ asset('assets/js/main.js') }}?v={{ filemtime(public_path('assets/js/main.js')) }}" defer></script>
 </head>
 <body>
@@ -32,7 +30,5 @@
         @yield('content')
     </main>
     @include('partials.footer')
-    <script type="module" src="{{ asset('assets/motion/motion.js') }}"></script>
-    <script type="module" src="{{ asset('assets/moments/moments.js') }}"></script>
 </body>
 </html>
